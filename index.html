@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior & Pakhi Surprise</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI',sans-serif;
+background: linear-gradient(135deg,#ffb6c1,#fbc2eb,#c1f0f6);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:#222;
+}
+
+.container{
+background:rgba(255,255,255,0.9);
+border-radius:25px;
+padding:40px;
+width:90%;
+max-width:600px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:36px;
+margin-bottom:20px;
+color:#ff4b7d;
+}
+
+p{
+font-size:18px;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:#ff4b7d;
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#progress{
+margin-top:20px;
+font-size:16px;
+color:#555;
+}
+
+.hidden{
+display:none;
+}
+
+.final{
+font-size:20px;
+margin-top:30px;
+color:#333;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎮 Pakhi’s Surprise Game 🎮</h1>
+
+<p id="question">Click Start to begin the game!</p>
+
+<div id="answers"></div>
+
+<button onclick="startGame()" id="startBtn">Start</button>
+
+<div id="progress"></div>
+
+<div id="final" class="hidden">
+<h2>🎉 All Done! 🎉</h2>
+<p class="final">
+Happy Birthday Pakhi 🎂<br><br>
+Today is your special day. Junior made this just for you.<br>
+Pakhi, you are the most beautiful, smartest, and amazing part of Junior's life.<br>
+Keep smiling, keep shining, and know someone loves you endlessly.<br><br>
+<b>From your Junior Boyfriend ❤️</b>
+</p>
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+{q:"Who shines brighter?", a:["Moon 🌙","Pakhi 🕊"], correct:1},
+{q:"Who is always in Junior's thoughts?", a:["Everything else","Pakhi"], correct:1},
+{q:"Which notification makes Junior happiest?", a:["Random message","Message from Pakhi"], correct:1},
+{q:"Who melts Junior's heart faster?", a:["Moon","Pakhi"], correct:1},
+{q:"Will Pakhi stay Senior forever?", a:["YES","YES","YES"], correct:0},
+{q:"Who is Junior's favorite person?", a:["Everyone","Pakhi"], correct:1}
+];
+
+let index=0;
+
+function startGame(){
+document.getElementById("startBtn").classList.add("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+if(index>=questions.length){
+document.getElementById("question").classList.add("hidden");
+document.getElementById("answers").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+document.getElementById("progress").innerText="";
+return;
+}
+
+const q=questions[index];
+document.getElementById("question").innerText=q.q;
+
+let html="";
+q.a.forEach((ans,i)=>{
+html+=`<button onclick="selectAnswer(${i})">${ans}</button>`;
+});
+
+document.getElementById("answers").innerHTML=html;
+
+document.getElementById("progress").innerText="Question "+(index+1)+" / "+questions.length;
+}
+
+function selectAnswer(i){
+index++;
+showQuestion();
+}
+
+</script>
+
+</body>
+</html>
